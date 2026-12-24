@@ -1,3 +1,3 @@
 # Classy Hooligans
 
-Website for https://classyhooligans.com
+Website: https://gxcalin.github.io/classyhooligans/
