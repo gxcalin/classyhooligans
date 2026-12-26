@@ -29,8 +29,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .nv a:hover,.nv button:hover,.lk:hover{text-decoration:underline;text-underline-offset:5px}
 .on{text-decoration:underline;text-underline-offset:5px}
 .mb{display:none}
-.fm{flex:1;position:relative;min-height:420px;overflow:hidden;background:#111;display:block}
-.fm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.fl{padding:min(5.5vw,80px) 0 96px;width:100%}
+.fm{display:block;width:min(70.4%,950px);aspect-ratio:16/9;margin:0 auto;background:#111}
+.fm video{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:980px){.fm{width:56%}}
+@media (max-width:767px){.fm{width:80%}.fl{padding-top:50px}}
 .gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 24px;padding:20px 36px 96px}
 .pr{display:block;width:100%}
 .pr img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#f1f1ef;transition:opacity .25s}
@@ -83,7 +86,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <sc-if value="{{empty}}" hint-placeholder-val="{{true}}"><p class="mu" style="margin:20px 0">Your cart is empty.</p><a class="bt" href="Shop.dc.html" onClick="{{closeAll}}">Go to the store</a></sc-if>
 <sc-for list="{{lines}}" as="c" hint-placeholder-count="0"><div class="ln"><img src="{{c.img}}" alt=""><div><div>{{c.name}}</div><div class="mu">{{c.size}}</div><div class="qt"><button aria-label="One less" onClick="{{c.less}}">−</button><span>{{c.qty}}</span><button aria-label="One more" onClick="{{c.more}}">+</button></div></div><button class="lk mu" style="align-self:start;padding:4px 0" onClick="{{c.remove}}">Remove</button></div></sc-for>
 <sc-if value="{{full}}" hint-placeholder-val="{{false}}"><p class="mu" style="margin:22px 0 14px">Your order opens as an email. We reply with the price and delivery.</p><a class="bt" href="{{orderHref}}">Order by email</a><p class="mu" style="margin-top:14px;font-size:14px">Or write to {{email}}</p></sc-if></div></sc-if>
-<main style="flex:1;display:flex"><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Classy Hooligans</h1><a class="fm" href="Shop.dc.html" aria-label="Go to the store"><video src="{{film}}" poster="{{poster}}" autoplay muted loop playsinline preload="auto" aria-label="Classy Hooligans film: the white coupé on the salt flats, the shoot and a helmet being painted by hand"></video></a></main></div>
+<main class="fl"><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Classy Hooligans</h1><a class="fm" href="Shop.dc.html" aria-label="Go to the store"><video src="{{film}}" poster="{{poster}}" autoplay muted loop playsinline preload="auto" aria-label="Classy Hooligans film: the white coupé on the salt flats, the shoot and a helmet being painted by hand"></video></a></main></div>
 </template>
 <template id="tpl-store">
 
@@ -127,7 +130,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <script>
 const SETS = {"img/11370a536b34749bf89b7eb0ab084488.jpg": "img/11370a536b34749bf89b7eb0ab084488-640.jpg 640w, img/11370a536b34749bf89b7eb0ab084488.jpg 1200w", "img/6fecd538f5576345741b76f76912e5fc.jpg": "img/6fecd538f5576345741b76f76912e5fc-640.jpg 640w, img/6fecd538f5576345741b76f76912e5fc.jpg 1200w", "img/81ceac04bff4827f9ec6d581a31f3e8b.jpg": "img/81ceac04bff4827f9ec6d581a31f3e8b-640.jpg 640w, img/81ceac04bff4827f9ec6d581a31f3e8b.jpg 1200w", "img/a6b66b60fdd0599d3dcbdd2dd897cf6e.jpg": "img/a6b66b60fdd0599d3dcbdd2dd897cf6e-640.jpg 640w, img/a6b66b60fdd0599d3dcbdd2dd897cf6e.jpg 736w", "img/f6624428208ab2ed70b9a1e9efa9e62b.jpg": "img/f6624428208ab2ed70b9a1e9efa9e62b-640.jpg 640w, img/f6624428208ab2ed70b9a1e9efa9e62b.jpg 920w", "img/66fd47fd9a51a1efadad1a67346a8930.jpg": "img/66fd47fd9a51a1efadad1a67346a8930-640.jpg 640w, img/66fd47fd9a51a1efadad1a67346a8930.jpg 960w"}, SMALL = {};
 
-const IMGD = {"892a6876bf2bd048ec7b93717ff1e894": "img/892a6876bf2bd048ec7b93717ff1e894.mp4", "52bdb918b8dc2c2a1c27b188d9e0cabe": "img/52bdb918b8dc2c2a1c27b188d9e0cabe.mp4", "34a4d0d54e78a52e61f77504fa8fb664": "img/34a4d0d54e78a52e61f77504fa8fb664.jpg", "67b79d87f52ab7b84c0f984ad905bbd0": "img/67b79d87f52ab7b84c0f984ad905bbd0.jpg", "11370a536b34749bf89b7eb0ab084488": "img/11370a536b34749bf89b7eb0ab084488.jpg", "6fecd538f5576345741b76f76912e5fc": "img/6fecd538f5576345741b76f76912e5fc.jpg", "81ceac04bff4827f9ec6d581a31f3e8b": "img/81ceac04bff4827f9ec6d581a31f3e8b.jpg", "a6b66b60fdd0599d3dcbdd2dd897cf6e": "img/a6b66b60fdd0599d3dcbdd2dd897cf6e.jpg", "f6624428208ab2ed70b9a1e9efa9e62b": "img/f6624428208ab2ed70b9a1e9efa9e62b.jpg", "66fd47fd9a51a1efadad1a67346a8930": "img/66fd47fd9a51a1efadad1a67346a8930.jpg", "fd37ce4c8eb05e5e47d446c3207defe5": "img/fd37ce4c8eb05e5e47d446c3207defe5.png"};
+const IMGD = {"892a6876bf2bd048ec7b93717ff1e894": "img/892a6876bf2bd048ec7b93717ff1e894.mp4", "f88f2060273b49f2f98a2a4167ee5cf9": "img/f88f2060273b49f2f98a2a4167ee5cf9.mp4", "34a4d0d54e78a52e61f77504fa8fb664": "img/34a4d0d54e78a52e61f77504fa8fb664.jpg", "11370a536b34749bf89b7eb0ab084488": "img/11370a536b34749bf89b7eb0ab084488.jpg", "6fecd538f5576345741b76f76912e5fc": "img/6fecd538f5576345741b76f76912e5fc.jpg", "81ceac04bff4827f9ec6d581a31f3e8b": "img/81ceac04bff4827f9ec6d581a31f3e8b.jpg", "a6b66b60fdd0599d3dcbdd2dd897cf6e": "img/a6b66b60fdd0599d3dcbdd2dd897cf6e.jpg", "f6624428208ab2ed70b9a1e9efa9e62b": "img/f6624428208ab2ed70b9a1e9efa9e62b.jpg", "66fd47fd9a51a1efadad1a67346a8930": "img/66fd47fd9a51a1efadad1a67346a8930.jpg", "fd37ce4c8eb05e5e47d446c3207defe5": "img/fd37ce4c8eb05e5e47d446c3207defe5.png"};
 const IMG = {};
 for (const k in IMGD) IMG[k] = IMGD[k];
 const fixImg = (s) => s.indexOf('/_blob/') < 0 ? s : s.replace(/\/_blob\/([0-9a-f]{32})/g, (m, id) => IMG[id] || m);
@@ -151,7 +154,7 @@ const COMPS = { "latest": (() => { class Component extends DCLogic {
     const small = typeof window !== 'undefined' && window.innerWidth < 761;
     return {
       items, cur, lines, count, empty: !count, full: count > 0, email, emailHref: 'mailto:' + email,
-      film: B + (small ? '52bdb918b8dc2c2a1c27b188d9e0cabe' : '892a6876bf2bd048ec7b93717ff1e894'), poster: B + (small ? '67b79d87f52ab7b84c0f984ad905bbd0' : '34a4d0d54e78a52e61f77504fa8fb664'),
+      film: B + (small ? 'f88f2060273b49f2f98a2a4167ee5cf9' : '892a6876bf2bd048ec7b93717ff1e894'), poster: B + (small ? '34a4d0d54e78a52e61f77504fa8fb664' : '34a4d0d54e78a52e61f77504fa8fb664'),
       sizes: ['S', 'M', 'L', 'XL', 'XXL'].map((z) => ({ label: z, on: z === s.size ? 'true' : 'false', pick: () => this.setState({ size: z }) })),
       add: () => { this.setCart(cur.id + (cur.sized ? '|' + s.size : ''), 1); this.setState({ panel: 'cart' }); },
       isMenu: s.panel === 'menu', isCart: s.panel === 'cart', isSign: s.panel === 'sign', dim: s.panel === 'cart' || s.panel === 'sign',
